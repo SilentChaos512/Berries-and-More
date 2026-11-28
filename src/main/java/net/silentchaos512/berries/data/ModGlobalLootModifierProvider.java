@@ -1,6 +1,6 @@
 package net.silentchaos512.berries.data;
 
-import net.minecraft.advancements.criterion.LocationPredicate;
+import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
@@ -11,6 +11,7 @@ import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.AddTableLootModifier;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.silentchaos512.berries.BerriesMod;
@@ -56,6 +57,7 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                                         BlockPos.ZERO
                                 )
                         },
+                        IGlobalLootModifier.DEFAULT_PRIORITY,
                         BamConst.LOOT_TABLE_BARLEY_SEEDS
                 ),
                 List.of()

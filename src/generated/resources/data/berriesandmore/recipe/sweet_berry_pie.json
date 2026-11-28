@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "b": "minecraft:sweet_berries",
     "e": "#c:eggs",

@@ -14,6 +14,6 @@ class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
-        tag(BamTags.Blocks.STORAGE_BLOCKS_BARLEY).add(BamBlocks.BARLEY_BLOCK.get());
+        tag(BamTags.Blocks.STORAGE_BLOCKS_BARLEY).add(BamBlocks.BARLEY_BLOCK.getKey());
     }
 }

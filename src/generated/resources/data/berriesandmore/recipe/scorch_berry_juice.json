@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "berriesandmore:scorch_berries",
     "minecraft:sugar",
