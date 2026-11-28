@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "berriesandmore:glow_berry_juice"
+        "recipes": "berriesandmore:glow_berry_juice"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

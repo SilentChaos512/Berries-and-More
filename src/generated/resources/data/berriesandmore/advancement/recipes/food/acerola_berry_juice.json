@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "berriesandmore:acerola_berry_juice"
+        "recipes": "berriesandmore:acerola_berry_juice"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

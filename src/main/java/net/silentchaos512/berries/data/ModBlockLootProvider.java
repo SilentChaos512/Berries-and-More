@@ -1,12 +1,10 @@
 package net.silentchaos512.berries.data;
 
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
@@ -16,8 +14,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.silentchaos512.berries.setup.BamBlocks;
 import net.silentchaos512.berries.setup.BamItems;
@@ -26,8 +24,8 @@ import java.util.Collections;
 import java.util.stream.Collectors;
 
 public class ModBlockLootProvider extends BlockLootSubProvider {
-    protected ModBlockLootProvider(HolderLookup.Provider provider) {
-        super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), provider);
+    protected ModBlockLootProvider(LootTableSubProvider.Context output) {
+        super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), output);
     }
 
     @Override
@@ -53,38 +51,46 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                         BamBlocks.BARLEY_BLOCK.get(),
                         BamItems.BARLEY.get(),
                         BamItems.BARLEY_SEEDS.get(),
-                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(BamBlocks.BARLEY.get())
-                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7))
+                        MatchBlock.blockMatches(
+                                this.blocks,
+                                BamBlocks.BARLEY.get(),
+                                StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, 7)
+                        )
                 )
         );
     }
 
     private void berryBush(Block bush, Item berries) {
-        HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         add(
                 bush,
-                p_249159_ -> this.applyExplosionDecay(
-                        p_249159_,
+                block -> this.applyExplosionDecay(
+                        block,
                         LootTable.lootTable()
                                 .withPool(
                                         LootPool.lootPool()
                                                 .when(
-                                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(bush)
-                                                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SweetBerryBushBlock.AGE, 3))
+                                                        MatchBlock.blockMatches(
+                                                                this.blocks,
+                                                                bush,
+                                                                StatePropertiesPredicate.Builder.properties().hasProperty(SweetBerryBushBlock.AGE, 3)
+                                                        )
                                                 )
                                                 .add(LootItem.lootTableItem(berries))
-                                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F)))
-                                                .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))
+                                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3)))
+                                                .apply(ApplyBonusCount.addUniformBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE)))
                                 )
                                 .withPool(
                                         LootPool.lootPool()
                                                 .when(
-                                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(bush)
-                                                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(SweetBerryBushBlock.AGE, 2))
+                                                        MatchBlock.blockMatches(
+                                                                this.blocks,
+                                                                bush,
+                                                                StatePropertiesPredicate.Builder.properties().hasProperty(SweetBerryBushBlock.AGE, 2)
+                                                        )
                                                 )
                                                 .add(LootItem.lootTableItem(berries))
-                                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
-                                                .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))
+                                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
+                                                .apply(ApplyBonusCount.addUniformBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE)))
                                 )
                 )
         );

@@ -1,0 +1,7 @@
+{
+  "values": {
+    "#c:seeds/barley": {
+      "can_villager_compost": true
+    }
+  }
+}

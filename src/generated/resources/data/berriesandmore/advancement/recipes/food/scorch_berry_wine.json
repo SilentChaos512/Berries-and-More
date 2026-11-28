@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "berriesandmore:scorch_berry_wine"
+        "recipes": "berriesandmore:scorch_berry_wine"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

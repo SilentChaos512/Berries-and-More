@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "berriesandmore:seaberry_juice"
+        "recipes": "berriesandmore:seaberry_juice"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

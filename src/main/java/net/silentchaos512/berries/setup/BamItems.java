@@ -3,6 +3,7 @@ package net.silentchaos512.berries.setup;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -11,6 +12,8 @@ import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -42,6 +45,7 @@ public class BamItems {
             "barley_seeds",
             properties -> new BlockItem(BamBlocks.BARLEY.get(), properties),
             properties -> properties
+                    .compostable(ContextIntProviders.COMPOSTABLE_LOW)
                     .component(
                             DataComponents.LORE,
                             new ItemLore(
@@ -62,13 +66,13 @@ public class BamItems {
     public static final DeferredItem<Item> SWEET_BERRY_JUICE = registerFood("sweet_berry_juice", BamFoods.SWEET_BERRY_JUICE, Consumables.DEFAULT_DRINK);
     public static final DeferredItem<Item> GLOW_BERRY_JUICE = registerFood("glow_berry_juice", BamFoods.GLOW_BERRY_JUICE, Consumables.DEFAULT_DRINK);
     // Pie
-    public static final DeferredItem<Item> ACEROLA_BERRY_PIE = registerFood("acerola_berry_pie", BamFoods.ACEROLA_BERRY_PIE, Consumables.DEFAULT_FOOD);
-    public static final DeferredItem<Item> SEABERRY_PIE = registerFood("seaberry_pie", BamFoods.SEABERRY_PIE, Consumables.DEFAULT_FOOD);
-    public static final DeferredItem<Item> SNOWBERRY_PIE = registerFood("snowberry_pie", BamFoods.SNOWBERRY_PIE, Consumables.DEFAULT_FOOD);
-    public static final DeferredItem<Item> VOID_BERRY_PIE = registerFood("void_berry_pie", BamFoods.VOID_BERRY_PIE, Consumables.DEFAULT_FOOD);
-    public static final DeferredItem<Item> SCORCH_BERRY_PIE = registerFood("scorch_berry_pie", BamFoods.SCORCH_BERRY_PIE, Consumables.DEFAULT_FOOD);
-    public static final DeferredItem<Item> SWEET_BERRY_PIE = registerFood("sweet_berry_pie", BamFoods.SWEET_BERRY_PIE, Consumables.DEFAULT_FOOD);
-    public static final DeferredItem<Item> GLOW_BERRY_PIE = registerFood("glow_berry_pie", BamFoods.GLOW_BERRY_PIE, Consumables.DEFAULT_FOOD);
+    public static final DeferredItem<Item> ACEROLA_BERRY_PIE = registerFood("acerola_berry_pie", BamFoods.ACEROLA_BERRY_PIE, Consumables.DEFAULT_FOOD, ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE);
+    public static final DeferredItem<Item> SEABERRY_PIE = registerFood("seaberry_pie", BamFoods.SEABERRY_PIE, Consumables.DEFAULT_FOOD, ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE);
+    public static final DeferredItem<Item> SNOWBERRY_PIE = registerFood("snowberry_pie", BamFoods.SNOWBERRY_PIE, Consumables.DEFAULT_FOOD, ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE);
+    public static final DeferredItem<Item> VOID_BERRY_PIE = registerFood("void_berry_pie", BamFoods.VOID_BERRY_PIE, Consumables.DEFAULT_FOOD, ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE);
+    public static final DeferredItem<Item> SCORCH_BERRY_PIE = registerFood("scorch_berry_pie", BamFoods.SCORCH_BERRY_PIE, Consumables.DEFAULT_FOOD, ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE);
+    public static final DeferredItem<Item> SWEET_BERRY_PIE = registerFood("sweet_berry_pie", BamFoods.SWEET_BERRY_PIE, Consumables.DEFAULT_FOOD, ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE);
+    public static final DeferredItem<Item> GLOW_BERRY_PIE = registerFood("glow_berry_pie", BamFoods.GLOW_BERRY_PIE, Consumables.DEFAULT_FOOD, ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE);
     // Tea
     public static final DeferredItem<Item> ACEROLA_BERRY_TEA = registerFood("acerola_berry_tea", BamFoods.ACEROLA_BERRY_TEA, BamConsumables.ACEROLA_BERRY_TEA);
     public static final DeferredItem<Item> SEABERRY_TEA = registerFood("seaberry_tea", BamFoods.SEABERRY_TEA, BamConsumables.SEABERRY_TEA);
@@ -86,11 +90,11 @@ public class BamItems {
     public static final DeferredItem<Item> SWEET_BERRY_WINE = registerFood("sweet_berry_wine", BamFoods.SWEET_BERRY_WINE, BamConsumables.SWEET_BERRY_WINE);
     public static final DeferredItem<Item> GLOW_BERRY_WINE = registerFood("glow_berry_wine", BamFoods.GLOW_BERRY_WINE, BamConsumables.GLOW_BERRY_WINE);
     // Others
-    public static final DeferredItem<Item> BARLEY = registerSimple("barley");
-    public static final DeferredItem<Item> BARLEY_BREAD = registerFood("barley_bread", BamFoods.BARLEY_BREAD, BamConsumables.BARLEY_BREAD);
-    public static final DeferredItem<Item> TOASTED_BARLEY = registerSimple("toasted_barley");
+    public static final DeferredItem<Item> BARLEY = registerCompostable("barley", ContextIntProviders.COMPOSTABLE_MEDIUM);
+    public static final DeferredItem<Item> BARLEY_BREAD = registerFood("barley_bread", BamFoods.BARLEY_BREAD, BamConsumables.BARLEY_BREAD, ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH);
+    public static final DeferredItem<Item> TOASTED_BARLEY = registerCompostable("toasted_barley", ContextIntProviders.COMPOSTABLE_LOW_MEDIUM);
     public static final DeferredItem<Item> ORZO = registerFood("orzo", BamFoods.ORZO, BamConsumables.ORZO);
-    public static final DeferredItem<Item> TOASTED_COCOA_BEANS = registerSimple("toasted_cocoa_beans");
+    public static final DeferredItem<Item> TOASTED_COCOA_BEANS = registerCompostable("toasted_cocoa_beans", ContextIntProviders.COMPOSTABLE_LOW_MEDIUM);
     public static final DeferredItem<Item> CHOCOLATE_BAR = registerFood("chocolate_bar", BamFoods.CHOCOLATE_BAR, Consumables.DEFAULT_FOOD);
     public static final DeferredItem<Item> CHOCOLATE_MILK = registerFood("chocolate_milk", BamFoods.CHOCOLATE_MILK, BamConsumables.CHOCOLATE_MILK);
     public static final DeferredItem<Item> HOT_COCOA = registerFood("hot_cocoa", BamFoods.HOT_COCOA, BamConsumables.HOT_COCOA);
@@ -99,7 +103,7 @@ public class BamItems {
         return register(
                 name,
                 properties -> new BlockItem(bushBlock.get().value(), properties),
-                properties -> properties.food(food, consumable)
+                properties -> properties.food(food, consumable).compostable(ContextIntProviders.COMPOSTABLE_LOW)
         );
     }
 
@@ -107,9 +111,12 @@ public class BamItems {
         return register(name, Item::new, properties -> properties.food(foodProperties, consumable));
     }
 
-    private static DeferredItem<Item> registerSimple(String name) {
-        return register(name, Item::new, p -> {
-        });
+    private static DeferredItem<Item> registerFood(String name, FoodProperties foodProperties, Consumable consumable, ResourceKey<ContextIntProvider> compostLayers) {
+        return register(name, Item::new, properties -> properties.food(foodProperties, consumable).compostable(compostLayers));
+    }
+
+    private static DeferredItem<Item> registerCompostable(String name, ResourceKey<ContextIntProvider> compostLayers) {
+        return register(name, Item::new, properties -> properties.compostable(compostLayers));
     }
 
     protected static <T extends Item> DeferredItem<T> register(String name, Function<Item.Properties, T> item, Consumer<Item.Properties> properties) {

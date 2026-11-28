@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "berriesandmore:snowberry_tea"
+        "recipes": "berriesandmore:snowberry_tea"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

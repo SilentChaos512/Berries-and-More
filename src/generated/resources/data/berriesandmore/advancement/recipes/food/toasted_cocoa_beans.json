@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "berriesandmore:toasted_cocoa_beans"
+        "recipes": "berriesandmore:toasted_cocoa_beans"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

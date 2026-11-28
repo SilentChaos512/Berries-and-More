@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "berriesandmore:seaberry_pie"
+        "recipes": "berriesandmore:seaberry_pie"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

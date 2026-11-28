@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "berriesandmore:sweet_berry_tea"
+        "recipes": "berriesandmore:sweet_berry_tea"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

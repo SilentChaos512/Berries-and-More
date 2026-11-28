@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "berriesandmore:barley_block"
+        "recipes": "berriesandmore:barley_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

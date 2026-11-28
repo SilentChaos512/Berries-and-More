@@ -9,11 +9,11 @@ import net.silentchaos512.berries.setup.BamTags;
 
 class ModBlockTagsProvider extends BlockTagsProvider {
     public ModBlockTagsProvider(GatherDataEvent event) {
-        super(event.getGenerator().getPackOutput(), event.getLookupProvider(), BerriesMod.MOD_ID);
+        super(event.getGenerator().getPackOutput(), event.getWorldLookupProvider(), BerriesMod.MOD_ID);
     }
 
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
-        tag(BamTags.Blocks.STORAGE_BLOCKS_BARLEY).add(BamBlocks.BARLEY_BLOCK.getKey());
+        tag(BamTags.Blocks.STORAGE_BLOCKS_BARLEY).add(BamBlocks.BARLEY_BLOCK.key());
     }
 }

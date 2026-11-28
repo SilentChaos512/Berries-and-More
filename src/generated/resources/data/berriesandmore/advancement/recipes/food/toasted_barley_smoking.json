@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "berriesandmore:toasted_barley_smoking"
+        "recipes": "berriesandmore:toasted_barley_smoking"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

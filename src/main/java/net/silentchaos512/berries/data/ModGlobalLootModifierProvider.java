@@ -1,14 +1,14 @@
 package net.silentchaos512.berries.data;
 
 import net.minecraft.advancements.predicates.LocationPredicate;
-import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
-import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.AddTableLootModifier;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
@@ -22,7 +22,7 @@ import java.util.Optional;
 
 public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
     public ModGlobalLootModifierProvider(GatherDataEvent event) {
-        super(event.getGenerator().getPackOutput(), event.getLookupProvider(), BerriesMod.MOD_ID);
+        super(event.getGenerator().getPackOutput(), event.getWorldLookupProvider(), BerriesMod.MOD_ID);
     }
 
     @Override
@@ -32,14 +32,14 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
         add(
                 "barley_seeds_from_grass",
                 new AddTableLootModifier(
-                        new LootItemCondition[]{
-                                AnyOfCondition.anyOf(
-                                        LootTableIdCondition.builder(Identifier.withDefaultNamespace("blocks/short_grass")),
-                                        LootTableIdCondition.builder(Identifier.withDefaultNamespace("blocks/tall_grass"))
-                                ).build(),
-                                new LocationCheck(
-                                        Optional.of(
-                                                new LocationPredicate.Builder()
+                        Optional.of(Holder.direct(
+                                AllOfCondition.allOf(
+                                        AnyOfCondition.anyOf(
+                                                LootTableIdCondition.builder(Identifier.withDefaultNamespace("blocks/short_grass")),
+                                                LootTableIdCondition.builder(Identifier.withDefaultNamespace("blocks/tall_grass"))
+                                        ),
+                                        LocationCheck.checkLocation(
+                                                LocationPredicate.Builder.location()
                                                         .setBiomes(
                                                                 HolderSet.direct(
                                                                         biomeHolderGetter.getOrThrow(Biomes.BIRCH_FOREST),
@@ -52,11 +52,9 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
                                                                         biomeHolderGetter.getOrThrow(Biomes.WINDSWEPT_HILLS)
                                                                 )
                                                         )
-                                                        .build()
-                                        ),
-                                        BlockPos.ZERO
-                                )
-                        },
+                                        )
+                                ).build()
+                        )),
                         IGlobalLootModifier.DEFAULT_PRIORITY,
                         BamConst.LOOT_TABLE_BARLEY_SEEDS
                 ),
