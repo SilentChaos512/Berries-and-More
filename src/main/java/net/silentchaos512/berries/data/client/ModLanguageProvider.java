@@ -1,14 +1,13 @@
 package net.silentchaos512.berries.data.client;
 
-import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
-import net.silentchaos512.berries.BerriesMod;
 import net.silentchaos512.berries.setup.BamBlocks;
 import net.silentchaos512.berries.setup.BamItems;
 
 public class ModLanguageProvider extends LanguageProvider {
-    public ModLanguageProvider(DataGenerator gen) {
-        super(gen.getPackOutput(), BerriesMod.MOD_ID, "en_us");
+    public ModLanguageProvider(PackOutput output) {
+        super(output, "en_us");
     }
 
     @Override

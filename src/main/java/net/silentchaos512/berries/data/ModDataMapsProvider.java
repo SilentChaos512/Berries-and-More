@@ -1,15 +1,17 @@
 package net.silentchaos512.berries.data;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.neoforged.neoforge.common.data.DataMapProvider;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.neoforged.neoforge.registries.datamaps.builtin.VillagerCompostable;
 import net.silentchaos512.berries.setup.BamTags;
 
 public class ModDataMapsProvider extends DataMapProvider {
-    public ModDataMapsProvider(GatherDataEvent event) {
-        super(event.getGenerator().getPackOutput(), event.getWorldLookupProvider());
+    public ModDataMapsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
     }
 
     @Override

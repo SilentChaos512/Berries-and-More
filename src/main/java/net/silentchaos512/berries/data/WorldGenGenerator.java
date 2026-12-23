@@ -2,7 +2,6 @@ package net.silentchaos512.berries.data;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
@@ -17,10 +16,9 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.SimpleBlockFeature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.*;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.DatapackRegistryGatherer;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.silentchaos512.berries.BerriesMod;
@@ -28,7 +26,6 @@ import net.silentchaos512.berries.block.BerryBushBlock;
 import net.silentchaos512.berries.setup.BamBlocks;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Collections;
 import java.util.List;
 
 public final class WorldGenGenerator {
@@ -44,7 +41,12 @@ public final class WorldGenGenerator {
     public static final ResourceKey<Feature> VOID_BERRY_BUSHES = configuredFeatureKey(BerriesMod.getId("void_berry_bushes"));
     public static final ResourceKey<Feature> SCORCH_BERRY_BUSHES = configuredFeatureKey(BerriesMod.getId("scorch_berry_bushes"));
 
-    private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
+    /**
+     * World generation entries are gathered in {@link net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent}
+     * as of 26.4, alongside recipes and loot tables.
+     */
+    public static DatapackRegistryGatherer gather(DatapackRegistryGatherer gatherer) {
+        return gatherer
             .add(Registries.FEATURE, ctx -> {
                 ctx.register(ACEROLA_BERRY_BUSHES, acerolaBerryBushes);
                 ctx.register(SEABERRY_BUSHES, seaberryBushes);
@@ -103,15 +105,6 @@ public final class WorldGenGenerator {
                         )
                 );
             });
-
-    public static DatapackBuiltinEntriesProvider create(GatherDataEvent event) {
-        return DatapackBuiltinEntriesProvider.forWorldLayer(
-                event.getGenerator().getPackOutput(),
-                "Berries and More World Generation",
-                event.getWorldLookupProvider(),
-                BUILDER,
-                Collections.singleton(BerriesMod.MOD_ID)
-        );
     }
 
     @NotNull

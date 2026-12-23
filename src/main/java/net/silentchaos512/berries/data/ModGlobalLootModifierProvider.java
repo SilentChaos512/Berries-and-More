@@ -1,7 +1,10 @@
 package net.silentchaos512.berries.data;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -13,7 +16,7 @@ import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.AddTableLootModifier;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootTableIdCondition;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.minecraft.data.PackOutput;
 import net.silentchaos512.berries.BerriesMod;
 import net.silentchaos512.berries.setup.BamConst;
 
@@ -21,8 +24,8 @@ import java.util.List;
 import java.util.Optional;
 
 public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
-    public ModGlobalLootModifierProvider(GatherDataEvent event) {
-        super(event.getGenerator().getPackOutput(), event.getWorldLookupProvider(), BerriesMod.MOD_ID);
+    public ModGlobalLootModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
     }
 
     @Override

@@ -1,6 +1,8 @@
 package net.silentchaos512.berries.data;
 
 import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -15,6 +17,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.silentchaos512.berries.BerriesMod;
 import net.silentchaos512.berries.setup.BamBlocks;
 import net.silentchaos512.berries.setup.BamItems;
@@ -22,6 +25,11 @@ import net.silentchaos512.berries.setup.BamItems;
 public class ModRecipeProvider extends RecipeProvider {
     public ModRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
         super(recipeOutput, advancementOutput, BerriesMod.MOD_ID);
+    }
+
+    // DeferredItem is both ItemLike and Holder<Item>, which makes the vanilla has(...) overloads ambiguous
+    protected Criterion<InventoryChangeTrigger.TriggerInstance> has(DeferredItem<?> item) {
+        return has((ItemLike) item);
     }
 
     @Override

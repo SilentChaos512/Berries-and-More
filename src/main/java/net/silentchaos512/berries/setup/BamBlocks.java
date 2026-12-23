@@ -9,7 +9,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.HayBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -42,7 +42,7 @@ public class BamBlocks {
                     .noCollision()
                     .randomTicks()
                     .instabreak()
-                    .sound(SoundType.CROP)
+                    .sound(BlockSoundSets.CROP)
                     .pushReaction(PushReaction.POPPED)
     );
     public static final DeferredBlock<HayBlock> BARLEY_BLOCK = registerWithItemProperties(
@@ -52,7 +52,7 @@ public class BamBlocks {
                     .mapColor(MapColor.COLOR_YELLOW)
                     .instrument(NoteBlockInstrument.BANJO)
                     .strength(0.5f)
-                    .sound(SoundType.GRASS),
+                    .sound(BlockSoundSets.GRASS),
             item -> item.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH)
     );
 
@@ -68,7 +68,7 @@ public class BamBlocks {
                         .mapColor(MapColor.PLANT)
                         .randomTicks()
                         .noCollision()
-                        .sound(SoundType.SWEET_BERRY_BUSH)
+                        .sound(BlockSoundSets.SWEET_BERRY_BUSH)
                         .pushReaction(PushReaction.POPPED)
         );
     }

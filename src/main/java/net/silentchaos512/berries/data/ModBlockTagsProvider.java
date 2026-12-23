@@ -1,15 +1,16 @@
 package net.silentchaos512.berries.data;
 
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
-import net.silentchaos512.berries.BerriesMod;
+import net.minecraft.data.PackOutput;
 import net.silentchaos512.berries.setup.BamBlocks;
 import net.silentchaos512.berries.setup.BamTags;
 
 class ModBlockTagsProvider extends BlockTagsProvider {
-    public ModBlockTagsProvider(GatherDataEvent event) {
-        super(event.getGenerator().getPackOutput(), event.getWorldLookupProvider(), BerriesMod.MOD_ID);
+    public ModBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries);
     }
 
     @Override

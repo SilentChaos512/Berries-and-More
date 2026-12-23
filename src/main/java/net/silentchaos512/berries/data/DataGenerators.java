@@ -1,6 +1,5 @@
 package net.silentchaos512.berries.data;
 
-import net.minecraft.data.DataGenerator;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -14,31 +13,25 @@ public final class DataGenerators {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
-        DataGenerator gen = event.getGenerator();
-        var packOutput = event.getGenerator().getPackOutput();
-        var lookupProvider = event.getWorldLookupProvider();
+        event.addProvider(ModModelProvider::new);
+        event.addProvider(ModLanguageProvider::new);
 
-        gen.addProvider(true, new ModModelProvider(packOutput));
-        gen.addProvider(true, new ModLanguageProvider(event.getGenerator()));
+        event.addProvider(ModGlobalLootModifierProvider::new);
 
-        gen.addProvider(true, new ModGlobalLootModifierProvider(event));
+        event.addProvider(ModBlockTagsProvider::new);
+        event.addProvider(ModItemTagProvider::new);
 
-        var blockTagsUnused = new ModBlockTagsProvider(event);
-        gen.addProvider(true, blockTagsUnused);
-        gen.addProvider(true, new ModItemTagProvider(packOutput, lookupProvider, blockTagsUnused));
-
-        gen.addProvider(true, WorldGenGenerator.create(event));
-
-        gen.addProvider(true, new ModDataMapsProvider(event));
+        event.addProvider(ModDataMapsProvider::new);
     }
 
     /**
-     * Recipes, loot tables, and advancements became reloadable datapack registries in 26.3, so they are generated from
-     * registry bootstraps instead of standalone data providers.
+     * Recipes, loot tables, advancements (26.3) and world generation entries (26.4) are generated from registry
+     * bootstraps instead of standalone data providers.
      */
     @SubscribeEvent
     public static void gatherRegistryEntries(GatherDataRegistryEntriesEvent event) {
         event.recipe(ModRecipeProvider::new);
         ModLootTables.gather(event);
+        WorldGenGenerator.gather(event);
     }
 }
